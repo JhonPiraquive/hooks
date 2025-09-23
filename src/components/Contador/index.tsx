@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 function ContadorComponent() {
     const [contador, setContador] = useState(0)
@@ -10,6 +10,14 @@ function ContadorComponent() {
     useEffect(() => {
         console.log(`El componente se creo y el contador esta en ${contador}`);
     }, [])
+
+     const inputRef = useRef(null)
+
+    const enfocar = () => {
+        if (inputRef != null) {
+            inputRef.current.focus();
+        }
+    }
 
     return (
         <>
@@ -24,6 +32,8 @@ function ContadorComponent() {
             <p className="read-the-docs">
                 Click on the Vite and React logos to learn more
             </p>
+            <input ref={inputRef}></input>
+            <button onClick={enfocar}>Enfocar</button>
         </>
     )
 }
