@@ -1,7 +1,15 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 function ContadorComponent() {
     const [contador, setContador] = useState(0)
+
+    useEffect(() => {
+        console.log(`La variable contador se modifico ${contador}`);
+    }, [contador])
+
+    useEffect(() => {
+        console.log(`El componente se creo y el contador esta en ${contador}`);
+    }, [])
 
     return (
         <>
