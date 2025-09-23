@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react"
+import { useTema } from "../../screens/main";
+import './index.css';
 
 function ContadorComponent() {
+    const { tema }: any = useTema();
     const [contador, setContador] = useState(0)
 
     useEffect(() => {
@@ -14,7 +17,7 @@ function ContadorComponent() {
     return (
         <>
             <div className="card">
-                <button onClick={() => setContador((count) => count + 1)}>
+                <button onClick={() => setContador((count) => count + 1)} className={tema == 'dark' ? 'btn-dark' : 'btn-white'}>
                     count is {contador}
                 </button>
                 <p>
